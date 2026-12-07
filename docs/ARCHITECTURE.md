@@ -412,12 +412,12 @@ La sidebar mesure sa largeur sur son contenu, mais force sa hauteur à la hauteu
 - bloquer les clics vers l'arrière-plan ;
 - centrer sa carte ;
 - fermer éventuellement au clic sur le fond ;
-- détecter l'action cliquée via `Clicked` ;
+- détecter l'action cliquée via `Clicked()` ;
 - fermer automatiquement si `AutoClose` est activé.
 
-`Clicked` est remis à `-1` au début de chaque layout. Après le layout, le code applicatif peut traiter `Actions[Clicked]`.
+`Clicked()` renvoie `-1` au début de chaque layout. Après le layout, le code applicatif peut traiter `Actions[Clicked()]`.
 
-`Toaster` gère une pile d'`Alert` en bas à droite. `Show(ToastConfig)` ajoute un toast sans exposer les clickables internes. Une durée positive programme une échéance ; `Toaster.Layout` purge les entrées expirées et programme une invalidation exactement à la prochaine échéance.
+`overlay.Toaster` gère une pile d'`components.Alert` en bas à droite. `Show(overlay.ToastConfig)` ajoute un toast sans exposer les clickables internes. Une durée positive programme une échéance ; `Toaster.Layout` purge les entrées expirées et programme une invalidation exactement à la prochaine échéance.
 
 ### `Tooltip`
 

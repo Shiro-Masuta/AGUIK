@@ -21,6 +21,7 @@ type Select struct {
 	Selected    int
 	Placeholder string
 	Width       float32
+	FillWidth   bool
 	Size        components.ButtonSize
 	Disabled    bool
 

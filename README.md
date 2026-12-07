@@ -76,6 +76,11 @@ Importe ensuite les packages nécessaires :
 ```go
 import (
     "github.com/Shiro-Masuta/AGUIK/components"
+    "github.com/Shiro-Masuta/AGUIK/components/codeeditor"
+    "github.com/Shiro-Masuta/AGUIK/components/imageview"
+    "github.com/Shiro-Masuta/AGUIK/components/overlay"
+    selectwidget "github.com/Shiro-Masuta/AGUIK/components/select"
+    "github.com/Shiro-Masuta/AGUIK/components/table"
     "github.com/Shiro-Masuta/AGUIK/glayout"
     "github.com/Shiro-Masuta/AGUIK/theme"
     "github.com/Shiro-Masuta/AGUIK/interaction"
@@ -276,14 +281,14 @@ Pour proposer une amélioration :
 1. Fork le dépôt.
 2. Crée une branche dédiée à ta fonctionnalité.
 3. Implémente les changements en respectant les conventions du projet.
-4. Vérifie la compilation avec `go test ./...`.
+4. Vérifie le formatage (`gofmt -l .`), l'analyse (`go vet ./...`) et les tests (`go test ./... -count=1`).
 5. Ouvre une pull request en décrivant les changements apportés.
 
 Lors de l'ajout d'un composant, pense à réutiliser `NeoFrame`, les helpers de layout et les mécanismes d'interaction existants, puis à présenter son utilisation dans le showcase.
 
 ## Licence
 
-La licence du projet est à préciser selon le fichier de licence présent dans le dépôt.
+AGUIK est distribué sous licence [MIT](LICENSE). Elle autorise l'utilisation, la modification et la redistribution, y compris commerciale, sous réserve de conserver l'avis de copyright et le texte de licence.
 
 ---
 

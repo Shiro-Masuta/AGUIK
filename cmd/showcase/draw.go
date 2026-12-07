@@ -3,6 +3,7 @@ package main
 import (
 	"gioui.org/layout"
 	"gioui.org/op/paint"
+	"gioui.org/unit"
 
 	"github.com/Shiro-Masuta/AGUIK/components"
 	"github.com/Shiro-Masuta/AGUIK/glayout"
@@ -62,6 +63,7 @@ func (s *state) page(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 }
 
 func (s *state) componentsPage(gtx layout.Context, th *theme.Theme) layout.Dimensions {
+	s.role.FillWidth = compactLayout(gtx)
 	return glayout.Column(th.Spacing.MD, layout.Start,
 		glayout.Rigid(components.Title(th, "Composants")),
 		glayout.Rigid(glayout.Row(th.Spacing.SM, layout.Middle,
@@ -101,6 +103,10 @@ func (s *state) componentsPage(gtx layout.Context, th *theme.Theme) layout.Dimen
 }
 
 func (s *state) formPage(gtx layout.Context, th *theme.Theme) layout.Dimensions {
+	fillWidth := compactLayout(gtx)
+	s.name.FillWidth = fillWidth
+	s.pass.FillWidth = fillWidth
+	s.bio.FillWidth = fillWidth
 	return glayout.Column(th.Spacing.MD, layout.Start,
 		glayout.Rigid(components.Title(th, "Formulaire")),
 		glayout.Rigid(bind(th, &s.name)),
@@ -121,6 +127,10 @@ func (s *state) formPage(gtx layout.Context, th *theme.Theme) layout.Dimensions 
 			return dims
 		}),
 	)(gtx)
+}
+
+func compactLayout(gtx layout.Context) bool {
+	return gtx.Constraints.Max.X < gtx.Dp(unit.Dp(600))
 }
 
 func (s *state) tablePage(gtx layout.Context, th *theme.Theme) layout.Dimensions {

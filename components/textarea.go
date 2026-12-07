@@ -13,6 +13,7 @@ type TextArea struct {
 	Editor      widget.Editor
 	Placeholder string
 	Width       float32
+	FillWidth   bool
 	Lines       int // nombre de lignes visibles ; 0 -> 4 par défaut
 	Size        ButtonSize
 	Disabled    bool
@@ -42,6 +43,9 @@ func (ta *TextArea) Layout(gtx layout.Context, th *theme.Theme) layout.Dimension
 		width = defaultInputWidthDp
 	}
 	fieldW := gtx.Dp(unit.Dp(width))
+	if ta.FillWidth {
+		fieldW = gtx.Constraints.Max.X
+	}
 
 	lines := ta.Lines
 	if lines == 0 {

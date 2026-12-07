@@ -15,6 +15,7 @@ type Input struct {
 	Editor      widget.Editor
 	Placeholder string
 	Width       float32
+	FillWidth   bool
 	Size        ButtonSize
 	Disabled    bool
 	Password    bool // masque la saisie (•••) si true
@@ -49,6 +50,9 @@ func (in *Input) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 		width = defaultInputWidthDp
 	}
 	fieldW := gtx.Dp(unit.Dp(width))
+	if in.FillWidth {
+		fieldW = gtx.Constraints.Max.X
+	}
 	lineH := gtx.Dp(unit.Dp(th.Typography.FontSize * 1.3))
 
 	ed := material.Editor(&material.Theme{Shaper: th.Shaper}, &in.Editor, in.Placeholder)

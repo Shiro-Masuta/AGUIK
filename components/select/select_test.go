@@ -56,3 +56,14 @@ func TestSelectClampsToParentWidth(t *testing.T) {
 		t.Fatalf("Select width = %d, exceeds parent width %d", dims.Size.X, h.Max.X)
 	}
 }
+
+func TestSelectFillWidthUsesAvailableSpace(t *testing.T) {
+	h := uitest.New(image.Pt(320, 160))
+	s := Select{Width: 120, FillWidth: true}
+	dims := h.Frame(func(gtx layout.Context) layout.Dimensions {
+		return s.Layout(gtx, &h.Theme)
+	})
+	if dims.Size.X != h.Max.X {
+		t.Fatalf("width = %d, want available width %d", dims.Size.X, h.Max.X)
+	}
+}

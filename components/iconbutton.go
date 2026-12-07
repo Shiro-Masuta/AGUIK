@@ -13,8 +13,10 @@ type IconButton struct {
 	Icon      *widget.Icon
 	Variant   ButtonVariant
 	Size      ButtonSize
-	Disabled  bool
-	clicked   bool
+	// Style surcharge les couleurs de Variant; Disabled reste prioritaire.
+	Style    *ButtonStyle
+	Disabled bool
+	clicked  bool
 
 	TooltipText      string
 	TooltipPlacement TooltipPlacement
@@ -33,10 +35,7 @@ func (b *IconButton) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensio
 	}
 	b.clicked = clicked
 
-	bg, fg := variantColors(th, b.Variant)
-	if b.Disabled {
-		bg, fg = th.Colors.Muted, th.Colors.Foreground
-	}
+	bg, fg := buttonColors(th, b.Variant, b.Style, b.Disabled)
 	hovered := !b.Disabled && b.Clickable.Hovered()
 	pressed := !b.Disabled && b.Clickable.Pressed()
 

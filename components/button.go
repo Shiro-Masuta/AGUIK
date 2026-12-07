@@ -30,6 +30,14 @@ const (
 	SizeLG
 )
 
+// ButtonStyle remplace optionnellement les couleurs fournies par Variant.
+type ButtonStyle struct {
+	// Background remplace la couleur de fond si non nil.
+	Background *color.NRGBA
+	// Foreground remplace la couleur du contenu si non nil.
+	Foreground *color.NRGBA
+}
+
 // Button est stateful (contrairement à Text/Icon/Card) : il porte un
 // widget.Clickable qui doit survivre d'une frame à l'autre pour détecter
 // les clics. D'où un struct + méthode Layout plutôt qu'une closure pure.
@@ -39,8 +47,10 @@ type Button struct {
 	Icon      *widget.Icon
 	Variant   ButtonVariant
 	Size      ButtonSize
-	Disabled  bool
-	clicked   bool
+	// Style surcharge les couleurs de Variant; Disabled reste prioritaire.
+	Style    *ButtonStyle
+	Disabled bool
+	clicked  bool
 }
 
 func (b *Button) Clicked() bool { return b.clicked }
@@ -56,10 +66,7 @@ func (b *Button) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 	}
 	b.clicked = clicked
 
-	bg, fg := variantColors(th, b.Variant)
-	if b.Disabled {
-		bg, fg = th.Colors.Muted, th.Colors.Foreground
-	}
+	bg, fg := buttonColors(th, b.Variant, b.Style, b.Disabled)
 	hovered := !b.Disabled && b.Clickable.Hovered()
 	pressed := !b.Disabled && b.Clickable.Pressed()
 
@@ -107,4 +114,20 @@ func variantColors(th *theme.Theme, v ButtonVariant) (bg, fg color.NRGBA) {
 	default:
 		return th.Colors.Surface, th.Colors.Foreground
 	}
+}
+
+func buttonColors(th *theme.Theme, variant ButtonVariant, style *ButtonStyle, disabled bool) (bg, fg color.NRGBA) {
+	if disabled {
+		return th.Colors.Muted, th.Colors.Foreground
+	}
+	bg, fg = variantColors(th, variant)
+	if style != nil {
+		if style.Background != nil {
+			bg = *style.Background
+		}
+		if style.Foreground != nil {
+			fg = *style.Foreground
+		}
+	}
+	return bg, fg
 }

@@ -30,7 +30,7 @@ state := State{
 }
 ```
 
-Un composant comme `Button`, `Input`, `Dialog` ou `Toaster` contient de l'état Gio interne. Le recréer à chaque frame ferait perdre les clics, le focus, le texte saisi ou les timers.
+Un composant comme `Button`, `Input`, `Dialog` ou `Toaster` contient de l'état Gio interne. Le recréer à chaque frame ferai t perdre les clics, le focus, le texte saisi ou les timers.
 
 ## Variantes et tailles communes
 
@@ -155,6 +155,15 @@ button := components.Button{
 }
 ```
 
+`Variant` choisit les couleurs sémantiques par défaut. Pour un bouton isolé, `Style` peut remplacer le fond, le texte ou les deux sans modifier le thème partagé :
+
+```go
+accent := color.NRGBA{R: 30, G: 90, B: 110, A: 255}
+button.Style = &components.ButtonStyle{Background: &accent}
+```
+
+Les champs `Background` et `Foreground` de `ButtonStyle` sont optionnels. `Disabled` conserve ses couleurs dédiées et prévaut sur `Style`.
+
 Champs :
 
 | Champ | Description |
@@ -196,7 +205,8 @@ button := components.IconButton{
 Champs supplémentaires :
 
 - `TooltipText` : texte de la bulle ;
-- `TooltipPlacement` : `TooltipTop`, `TooltipBottom` ou `TooltipRight`.
+- `TooltipPlacement` : `TooltipTop`, `TooltipBottom` ou `TooltipRight` ;
+- `Style` : surcharge facultative des couleurs avec `components.ButtonStyle`.
 
 Le tooltip est géré directement par `IconButton`. N'entourez pas ce composant avec `Tooltip`.
 
@@ -295,6 +305,7 @@ Champ de saisie sur une ligne.
 input := components.Input{
     Placeholder: "Adresse e-mail",
     Width:       280,
+    FillWidth:   true,
     Size:        components.SizeMD,
 }
 ```
@@ -306,6 +317,7 @@ Champs :
 | `Editor` | `widget.Editor` Gio contenant la saisie. |
 | `Placeholder` | Texte affiché quand le champ est vide. |
 | `Width` | Largeur en dp, 200 dp par défaut. |
+| `FillWidth` | Remplit la largeur maximale du parent; prioritaire sur `Width`. |
 | `Size` | Taille du padding. |
 | `Disabled` | Rend l'éditeur en lecture seule et désactive la hitbox. |
 | `Password` | Masque les caractères saisis. |
@@ -324,6 +336,7 @@ Champ multiligne basé sur le même `widget.Editor`.
 bio := components.TextArea{
     Placeholder: "Présentez-vous",
     Width:       320,
+    FillWidth:   true,
     Lines:       4,
     Size:        components.SizeMD,
 }
@@ -332,9 +345,26 @@ bio := components.TextArea{
 Champs supplémentaires :
 
 - `Lines` : nombre de lignes visibles ; 4 par défaut si `0` ;
-- `Editor`, `Placeholder`, `Width`, `Size` et `Disabled` ont le même rôle que pour `Input`.
+- `Editor`, `Placeholder`, `Width`, `FillWidth`, `Size` et `Disabled` ont le même rôle que pour `Input`.
 
 Lire le texte avec `state.bio.Editor.Text()`.
+
+### `CodeEditor`
+
+Éditeur multiligne spécialisé, dans le package `components/codeeditor`, avec gouttière de numéros de ligne. Il doit être conservé entre les frames comme `Input` et `TextArea`.
+
+```go
+editor := codeeditor.CodeEditor{
+    Placeholder:    "// code",
+    Width:          640,
+    Height:         360,
+    GutterMinDigits: 3,
+}
+value := editor.Text()
+editor.SetText("package main")
+```
+
+`Width` à `0` prend la largeur disponible; `Height` à `0` vaut 320 dp. `HideLineNumbers` masque la gouttière, `Disabled` rend l'éditeur en lecture seule, `Font` permet de choisir une police et `TextSize` surcharge la taille du thème. La numérotation suit les lignes logiques séparées par `\n`; les lignes longues automatiquement renvoyées à la ligne ne sont pas renumérotées visuellement.
 
 ## Contrôles booléens
 
@@ -455,6 +485,7 @@ role := selectwidget.Select{
     },
     Selected: -1,
     Width:    240,
+    FillWidth: true,
     Size:     components.SizeMD,
 }
 ```
@@ -465,6 +496,7 @@ Champs :
 - `Selected` : index choisi, `-1` si aucune sélection ;
 - `Placeholder` : texte avant sélection ;
 - `Width` : largeur en dp, 200 dp par défaut ;
+- `FillWidth` : remplit la largeur maximale du parent et prime sur `Width` ;
 - `Size` et `Disabled`.
 
 Chaque `SelectOption` contient un `Label`.

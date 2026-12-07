@@ -2,6 +2,7 @@ package components
 
 import (
 	"image"
+	"image/color"
 	"testing"
 
 	"gioui.org/layout"
@@ -69,6 +70,36 @@ func TestButtonClickAndDisabledState(t *testing.T) {
 	h.Frame(draw)
 	if b.Clicked() {
 		t.Fatal("disabled button must ignore clicks")
+	}
+}
+
+func TestButtonStyleOverridesVariantColors(t *testing.T) {
+	h := uitest.New(image.Pt(100, 100))
+	background := color.NRGBA{R: 12, G: 34, B: 56, A: 255}
+	foreground := color.NRGBA{R: 210, G: 220, B: 230, A: 255}
+
+	bg, fg := buttonColors(&h.Theme, ButtonPrimary, &ButtonStyle{Background: &background}, false)
+	if bg != background {
+		t.Fatalf("custom background = %#v, want %#v", bg, background)
+	}
+	if fg != (color.NRGBA{R: 255, G: 255, B: 255, A: 255}) {
+		t.Fatalf("unmodified foreground = %#v, want white variant foreground", fg)
+	}
+
+	bg, fg = buttonColors(&h.Theme, ButtonPrimary, &ButtonStyle{
+		Background: &background,
+		Foreground: &foreground,
+	}, false)
+	if bg != background || fg != foreground {
+		t.Fatalf("custom colors = (%#v, %#v), want (%#v, %#v)", bg, fg, background, foreground)
+	}
+
+	bg, fg = buttonColors(&h.Theme, ButtonPrimary, &ButtonStyle{
+		Background: &background,
+		Foreground: &foreground,
+	}, true)
+	if bg != h.Theme.Colors.Muted || fg != h.Theme.Colors.Foreground {
+		t.Fatalf("disabled colors = (%#v, %#v), want muted theme colors", bg, fg)
 	}
 }
 

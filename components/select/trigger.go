@@ -35,7 +35,9 @@ func (s *Select) layoutTrigger(gtx layout.Context, th *theme.Theme, label string
 	if maxFieldW < 0 {
 		maxFieldW = 0
 	}
-	if fieldW > maxFieldW {
+	if s.FillWidth {
+		fieldW = maxFieldW
+	} else if fieldW > maxFieldW {
 		fieldW = maxFieldW
 	}
 

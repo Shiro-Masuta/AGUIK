@@ -1,5 +1,6 @@
 # Binaires et sorties de build
 /bin/
+/showcase
 *.exe
 *.test
 *.out
