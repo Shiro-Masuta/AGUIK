@@ -18,3 +18,5 @@
 # Données locales
 .env
 *.log
+*.apk
+*.apk.idsig
