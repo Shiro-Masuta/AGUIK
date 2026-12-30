@@ -56,7 +56,7 @@ func (c *Checkbox) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions
 	hovered := c.Bool.Hovered() && !c.Disabled
 	pressed := c.Bool.Pressed() && !c.Disabled
 
-	boxHeight := boxPx
+	boxHeight := boxPx + NeoFrameOverhead(gtx, th).Y
 	var label layout.Widget
 	var labelDims layout.Dimensions
 	pad := 0
