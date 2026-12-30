@@ -60,6 +60,8 @@ func (d *Dialog) layoutCard(gtx layout.Context, th *theme.Theme, cardW int) layo
 	pad := gtx.Dp(unit.Dp(th.Spacing.LG))
 	gap := gtx.Dp(unit.Dp(th.Spacing.SM))
 	borderW := gtx.Dp(unit.Dp(th.Shape.BorderWidth))
+	frameMargins := max(0, components.NeoFrameOverhead(gtx, th).X-2*borderW)
+	cardW = min(cardW, max(0, gtx.Constraints.Max.X-frameMargins))
 	contentW := cardW - 2*borderW - 2*pad
 	if contentW < 0 {
 		contentW = 0

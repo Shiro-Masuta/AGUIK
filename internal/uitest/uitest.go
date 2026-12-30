@@ -8,6 +8,7 @@ import (
 
 	"gioui.org/f32"
 	"gioui.org/font/gofont"
+	"gioui.org/io/event"
 	"gioui.org/io/input"
 	"gioui.org/io/pointer"
 	"gioui.org/layout"
@@ -58,4 +59,8 @@ func (h *Harness) Click(p image.Point) {
 		pointer.Event{Kind: pointer.Press, Source: pointer.Mouse, Buttons: pointer.ButtonPrimary, Position: pos},
 		pointer.Event{Kind: pointer.Release, Source: pointer.Mouse, Position: pos},
 	)
+}
+
+func (h *Harness) Queue(events ...event.Event) {
+	h.router.Queue(events...)
 }

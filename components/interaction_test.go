@@ -82,8 +82,8 @@ func TestButtonStyleOverridesVariantColors(t *testing.T) {
 	if bg != background {
 		t.Fatalf("custom background = %#v, want %#v", bg, background)
 	}
-	if fg != (color.NRGBA{R: 255, G: 255, B: 255, A: 255}) {
-		t.Fatalf("unmodified foreground = %#v, want white variant foreground", fg)
+	if fg != h.Theme.Colors.OnPrimary {
+		t.Fatalf("unmodified foreground = %#v, want OnPrimary %#v", fg, h.Theme.Colors.OnPrimary)
 	}
 
 	bg, fg = buttonColors(&h.Theme, ButtonPrimary, &ButtonStyle{
@@ -135,6 +135,23 @@ func TestCheckboxAndSwitchToggleOnPointerClick(t *testing.T) {
 				t.Fatal("control did not toggle on click")
 			}
 		})
+	}
+}
+
+func TestCheckboxLabelIsPartOfMinimumTouchTarget(t *testing.T) {
+	h := uitest.New(image.Pt(320, 120))
+	checkbox := &Checkbox{Label: "Accept terms"}
+	draw := func(gtx layout.Context) layout.Dimensions { return checkbox.Layout(gtx, &h.Theme) }
+	dims := h.Frame(draw)
+	minimumTarget := h.PxPerDp * 48
+	if float32(dims.Size.X) < minimumTarget || float32(dims.Size.Y) < minimumTarget {
+		t.Fatalf("target size = %v, want at least 48 dp on each axis", dims.Size)
+	}
+
+	h.Click(image.Pt(dims.Size.X-2, dims.Size.Y/2))
+	h.Frame(draw)
+	if !checkbox.Bool.Value {
+		t.Fatal("clicking the label area should toggle the checkbox")
 	}
 }
 

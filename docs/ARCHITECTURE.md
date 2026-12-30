@@ -155,6 +155,7 @@ type Theme struct {
 - `Foreground`, `Muted` : texte principal et secondaire ;
 - `Border` : bordures et contours ;
 - `Primary`, `Secondary`, `Success`, `Warning`, `Danger` : variantes sémantiques.
+- `OnPrimary`, `OnSecondary`, `OnSuccess`, `OnWarning`, `OnDanger` : couleurs de premier plan prévues pour ces surfaces.
 
 ### Formes et espacement
 

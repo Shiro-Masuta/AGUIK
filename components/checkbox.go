@@ -41,6 +41,7 @@ func (c *Checkbox) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions
 	}
 
 	boxPx := gtx.Dp(unit.Dp(checkboxSizeFor(c.Size)))
+	touchPx := gtx.Dp(unit.Dp(48))
 
 	checkedBg, checkedFg := toggleCheckedColors(th, c.Variant)
 
@@ -55,43 +56,45 @@ func (c *Checkbox) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions
 	hovered := c.Bool.Hovered() && !c.Disabled
 	pressed := c.Bool.Pressed() && !c.Disabled
 
+	boxHeight := boxPx
+	var label layout.Widget
+	var labelDims layout.Dimensions
+	pad := 0
+	if c.Label != "" {
+		pad = gtx.Dp(unit.Dp(th.Spacing.SM))
+		lblColor := th.Colors.Foreground
+		if c.Disabled {
+			lblColor = th.Colors.Muted
+		}
+		label = Text(th, c.Label, WithColor(lblColor))
+		mgtx := gtx
+		mgtx.Constraints.Min = image.Point{}
+		macro := op.Record(mgtx.Ops)
+		labelDims = label(mgtx)
+		macro.Stop()
+	}
+
+	totalHeight := max(touchPx, boxHeight, labelDims.Size.Y)
+	boxOffsetY := (totalHeight - boxHeight) / 2
+	boxStack := op.Offset(image.Pt(0, boxOffsetY)).Push(gtx.Ops)
 	frame := NeoFrame(gtx, th, boxPx, boxPx, bg, hovered, pressed)
 
 	if c.Bool.Value {
 		drawCheckmark(gtx, frame.BgRect, fg, gtx.Dp(unit.Dp(2)))
 	}
-
-	if !c.Disabled {
-		interaction.ClickArea(gtx, &c.Bool, frame.RestRect)
-	}
+	boxStack.Pop()
 
 	boxSize := frame.CanvasDim
-	if c.Label == "" {
-		return layout.Dimensions{Size: boxSize}
+	total := image.Pt(max(touchPx, boxSize.X+pad+labelDims.Size.X), totalHeight)
+	if label != nil {
+		labelOff := image.Pt(boxSize.X+pad, (totalHeight-labelDims.Size.Y)/2)
+		labelStack := op.Offset(labelOff).Push(gtx.Ops)
+		label(gtx)
+		labelStack.Pop()
 	}
 
-	pad := gtx.Dp(unit.Dp(th.Spacing.SM))
-	lblColor := th.Colors.Foreground
-	if c.Disabled {
-		lblColor = th.Colors.Muted
-	}
-
-	label := Text(th, c.Label, WithColor(lblColor))
-
-	mgtx := gtx
-	mgtx.Constraints.Min = image.Point{}
-	macro := op.Record(mgtx.Ops)
-	lblDims := label(mgtx)
-	macro.Stop()
-
-	labelOff := image.Pt(boxSize.X+pad, (boxSize.Y-lblDims.Size.Y)/2)
-	labelStack := op.Offset(labelOff).Push(gtx.Ops)
-	label(gtx)
-	labelStack.Pop()
-
-	total := image.Pt(boxSize.X+pad+lblDims.Size.X, boxSize.Y)
-	if lblDims.Size.Y > total.Y {
-		total.Y = lblDims.Size.Y
+	if !c.Disabled {
+		interaction.ClickArea(gtx, &c.Bool, image.Rectangle{Max: total})
 	}
 	return layout.Dimensions{Size: total}
 }

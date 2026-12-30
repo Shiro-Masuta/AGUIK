@@ -1,6 +1,7 @@
 package components
 
 import (
+	"gioui.org/io/key"
 	"gioui.org/layout"
 	"gioui.org/unit"
 	"gioui.org/widget"
@@ -10,23 +11,43 @@ import (
 )
 
 type TextArea struct {
-	Editor      widget.Editor
-	Placeholder string
-	Width       float32
-	FillWidth   bool
-	Lines       int // nombre de lignes visibles ; 0 -> 4 par défaut
-	Size        ButtonSize
-	Disabled    bool
+	Editor        widget.Editor
+	Placeholder   string
+	Width         float32
+	FillWidth     bool
+	Lines         int // nombre de lignes visibles ; 0 -> 4 par défaut
+	SubmitOnEnter bool
+	Size          ButtonSize
+	Disabled      bool
+	changed       bool
+	submitted     bool
 }
 
+// Changed reports whether the text changed during the most recent Layout.
+func (ta *TextArea) Changed() bool { return ta.changed }
+
+// Submitted reports whether Enter was pressed while SubmitOnEnter was enabled.
+func (ta *TextArea) Submitted() bool { return ta.submitted }
+
 func (ta *TextArea) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
+	ta.changed = false
+	ta.submitted = false
 	ta.Editor.SingleLine = false
 	ta.Editor.ReadOnly = ta.Disabled
+	ta.Editor.Submit = ta.SubmitOnEnter
+	ta.Editor.InputHint = key.HintText
 
 	if !ta.Disabled {
 		for {
-			if _, ok := ta.Editor.Update(gtx); !ok {
+			event, ok := ta.Editor.Update(gtx)
+			if !ok {
 				break
+			}
+			switch event.(type) {
+			case widget.ChangeEvent:
+				ta.changed = true
+			case widget.SubmitEvent:
+				ta.submitted = true
 			}
 		}
 	}
@@ -51,7 +72,7 @@ func (ta *TextArea) Layout(gtx layout.Context, th *theme.Theme) layout.Dimension
 	if lines == 0 {
 		lines = 4
 	}
-	lineH := gtx.Dp(unit.Dp(th.Typography.FontSize * 1.3))
+	lineH := gtx.Sp(unit.Sp(th.Typography.FontSize * 1.3))
 
 	ed := material.Editor(&material.Theme{Shaper: th.Shaper}, &ta.Editor, ta.Placeholder)
 	ed.Color = fg

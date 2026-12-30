@@ -23,7 +23,8 @@
 - [x] `CodeEditor` et `Input` sous contraintes réduites
 - [ ] Mesurer la couverture et fixer un seuil minimal
 - [ ] Vérifier par test Gio la commande d'invalidation programmée à l'échéance du `Toaster`
-- [ ] Tester saisie clavier, focus et zones tactiles sur champs et sélections
+- [x] Tester les événements clavier `Changed()` et `Submitted()` des champs
+- [ ] Étendre les tests de focus et de zones tactiles aux sélections
 - [ ] Ajouter des tests de layout compact pour `Table` et les composants de formulaire
 
 ## Qualité du code
@@ -36,7 +37,8 @@
 ## API et thème
 
 - [ ] Fournir un `Shaper` par défaut avec `theme.Ao()` ou un constructeur dédié
-- [ ] Ajouter un thème clair et clarifier les couleurs de premier plan (`OnPrimary`, `OnSecondary`, etc.)
+- [ ] Ajouter un thème clair
+- [x] Ajouter les couleurs `On*` et vérifier leur contraste dans `theme.Ao()`
 - [ ] Clarifier les tokens `Shadow.Blur` et `Shadow.Spread` : les implémenter ou les retirer/documenter
 - [ ] Mesurer la place réelle dans `Select` pour ouvrir au-dessus ou au-dessous
 

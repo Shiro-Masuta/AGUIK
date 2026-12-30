@@ -36,12 +36,13 @@ type state struct {
 	openDialog  components.Button
 
 	// Page formulaire
-	name  components.Input
-	pass  components.Input
-	bio   components.TextArea
-	terms components.Checkbox
-	plan  components.RadioGroup
-	save  components.Button
+	name     components.Input
+	pass     components.Input
+	bio      components.TextArea
+	terms    components.Checkbox
+	plan     components.RadioGroup
+	save     components.Button
+	formList widget.List
 
 	// Page table
 	products table.Table[product]

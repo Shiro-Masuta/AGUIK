@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"gioui.org/layout"
+	"gioui.org/unit"
 
 	"github.com/Shiro-Masuta/AGUIK/internal/uitest"
 )
@@ -30,5 +31,16 @@ func TestDialogActionClickReportsIndexAndAutoCloses(t *testing.T) {
 	h.Frame(draw)
 	if d.Clicked() != -1 {
 		t.Fatalf("Clicked() after next frame = %d, want -1", d.Clicked())
+	}
+}
+
+func TestDialogCardClampsWidthToParent(t *testing.T) {
+	h := uitest.New(image.Pt(240, 260))
+	d := &Dialog{Title: "Confirm", Width: 360}
+	dims := h.Frame(func(gtx layout.Context) layout.Dimensions {
+		return d.layoutCard(gtx, &h.Theme, gtx.Dp(unit.Dp(d.Width)))
+	})
+	if dims.Size.X > h.Max.X {
+		t.Fatalf("dialog card width = %d, exceeds parent width %d", dims.Size.X, h.Max.X)
 	}
 }

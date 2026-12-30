@@ -99,18 +99,17 @@ func paddingFor(th *theme.Theme, s ButtonSize) float32 {
 // partagé par Button et, plus tard, tout composant qui a besoin des mêmes
 // variantes sémantiques (Checkbox, Alert...).
 func variantColors(th *theme.Theme, v ButtonVariant) (bg, fg color.NRGBA) {
-	white := color.NRGBA{R: 255, G: 255, B: 255, A: 255}
 	switch v {
 	case ButtonPrimary:
-		return th.Colors.Primary, white
+		return th.Colors.Primary, th.Colors.OnPrimary
 	case ButtonSecondary:
-		return th.Colors.Secondary, white
+		return th.Colors.Secondary, th.Colors.OnSecondary
 	case ButtonSuccess:
-		return th.Colors.Success, white
+		return th.Colors.Success, th.Colors.OnSuccess
 	case ButtonWarning:
-		return th.Colors.Warning, white
+		return th.Colors.Warning, th.Colors.OnWarning
 	case ButtonError:
-		return th.Colors.Danger, white
+		return th.Colors.Danger, th.Colors.OnDanger
 	default:
 		return th.Colors.Surface, th.Colors.Foreground
 	}

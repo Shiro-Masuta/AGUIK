@@ -14,7 +14,7 @@ import (
 func toggleCheckedColors(th *theme.Theme, v ButtonVariant) (bg, fg color.NRGBA) {
 	bg, fg = variantColors(th, v)
 	if v == ButtonDefault {
-		bg, fg = th.Colors.Primary, color.NRGBA{R: 255, G: 255, B: 255, A: 255}
+		bg, fg = th.Colors.Primary, th.Colors.OnPrimary
 	}
 	return bg, fg
 }

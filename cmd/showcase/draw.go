@@ -107,26 +107,29 @@ func (s *state) formPage(gtx layout.Context, th *theme.Theme) layout.Dimensions 
 	s.name.FillWidth = fillWidth
 	s.pass.FillWidth = fillWidth
 	s.bio.FillWidth = fillWidth
-	return glayout.Column(th.Spacing.MD, layout.Start,
-		glayout.Rigid(components.Title(th, "Formulaire")),
-		glayout.Rigid(bind(th, &s.name)),
-		glayout.Rigid(bind(th, &s.pass)),
-		glayout.Rigid(bind(th, &s.bio)),
-		glayout.Rigid(bind(th, &s.plan)),
-		glayout.Rigid(bind(th, &s.terms)),
-		glayout.Rigid(func(gtx layout.Context) layout.Dimensions {
-			dims := s.save.Layout(gtx, th)
-			if s.save.Clicked() {
-				switch {
-				case !s.terms.Bool.Value:
-					s.toast("Conditions", "Accepte les conditions d'abord.", components.ButtonWarning)
-				default:
-					s.toast("Enregistré", "Bonjour "+s.name.Editor.Text()+" !", components.ButtonSuccess)
+	s.formList.Axis = layout.Vertical
+	return s.formList.Layout(gtx, 1, func(gtx layout.Context, _ int) layout.Dimensions {
+		return glayout.Column(th.Spacing.MD, layout.Start,
+			glayout.Rigid(components.Title(th, "Formulaire")),
+			glayout.Rigid(bind(th, &s.name)),
+			glayout.Rigid(bind(th, &s.pass)),
+			glayout.Rigid(bind(th, &s.bio)),
+			glayout.Rigid(bind(th, &s.plan)),
+			glayout.Rigid(bind(th, &s.terms)),
+			glayout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				dims := s.save.Layout(gtx, th)
+				if s.save.Clicked() {
+					switch {
+					case !s.terms.Bool.Value:
+						s.toast("Conditions", "Accepte les conditions d'abord.", components.ButtonWarning)
+					default:
+						s.toast("Enregistré", "Bonjour "+s.name.Editor.Text()+" !", components.ButtonSuccess)
+					}
 				}
-			}
-			return dims
-		}),
-	)(gtx)
+				return dims
+			}),
+		)(gtx)
+	})
 }
 
 func compactLayout(gtx layout.Context) bool {

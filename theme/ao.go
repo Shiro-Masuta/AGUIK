@@ -17,12 +17,17 @@ func Ao() Theme {
 			Muted:      color.NRGBA{R: 155, G: 168, B: 184, A: 255},
 			Border:     color.NRGBA{R: 241, G: 243, B: 245, A: 255},
 
-			Primary:   color.NRGBA{R: 79, G: 163, B: 209, A: 255},
-			Secondary: color.NRGBA{R: 120, G: 199, B: 232, A: 255},
+			Primary:     color.NRGBA{R: 79, G: 163, B: 209, A: 255},
+			OnPrimary:   color.NRGBA{R: 13, G: 17, B: 28, A: 255},
+			Secondary:   color.NRGBA{R: 120, G: 199, B: 232, A: 255},
+			OnSecondary: color.NRGBA{R: 13, G: 17, B: 28, A: 255},
 
-			Danger:  color.NRGBA{R: 217, G: 74, B: 91, A: 255},
-			Success: color.NRGBA{R: 94, G: 184, B: 126, A: 255},
-			Warning: color.NRGBA{R: 224, G: 170, B: 72, A: 255},
+			Danger:    color.NRGBA{R: 217, G: 74, B: 91, A: 255},
+			OnDanger:  color.NRGBA{R: 13, G: 17, B: 28, A: 255},
+			Success:   color.NRGBA{R: 94, G: 184, B: 126, A: 255},
+			OnSuccess: color.NRGBA{R: 13, G: 17, B: 28, A: 255},
+			Warning:   color.NRGBA{R: 224, G: 170, B: 72, A: 255},
+			OnWarning: color.NRGBA{R: 13, G: 17, B: 28, A: 255},
 		},
 
 		Shape: Shape{

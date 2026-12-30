@@ -2,7 +2,6 @@ package components
 
 import (
 	"image"
-	"image/color"
 
 	"gioui.org/layout"
 	"gioui.org/op/clip"
@@ -42,7 +41,7 @@ func (s *Switch) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 	trackH := gtx.Dp(unit.Dp(trackHDp))
 	borderW := gtx.Dp(unit.Dp(th.Shape.BorderWidth))
 
-	onColor, _ := toggleCheckedColors(th, s.Variant)
+	onColor, onForeground := toggleCheckedColors(th, s.Variant)
 
 	bg := th.Colors.Surface
 	if s.Bool.Value {
@@ -80,7 +79,7 @@ func (s *Switch) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 
 	knobColor := th.Colors.Muted
 	if s.Bool.Value {
-		knobColor = color.NRGBA{R: 255, G: 255, B: 255, A: 255}
+		knobColor = onForeground
 	}
 	if s.Disabled {
 		knobColor = th.Colors.Foreground

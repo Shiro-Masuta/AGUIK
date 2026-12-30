@@ -25,11 +25,16 @@ type Colors struct {
 	Muted      color.NRGBA
 	Border     color.NRGBA
 
-	Primary   color.NRGBA
-	Secondary color.NRGBA
-	Danger    color.NRGBA
-	Success   color.NRGBA
-	Warning   color.NRGBA
+	Primary     color.NRGBA
+	OnPrimary   color.NRGBA
+	Secondary   color.NRGBA
+	OnSecondary color.NRGBA
+	Danger      color.NRGBA
+	OnDanger    color.NRGBA
+	Success     color.NRGBA
+	OnSuccess   color.NRGBA
+	Warning     color.NRGBA
+	OnWarning   color.NRGBA
 }
 
 type Shape struct {

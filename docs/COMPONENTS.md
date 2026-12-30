@@ -48,6 +48,7 @@ components.ButtonError
 ```
 
 La variante contrôle généralement la couleur principale. `ButtonError` utilise `theme.Colors.Danger`.
+Les couleurs de texte associées sont `OnPrimary`, `OnSecondary`, `OnSuccess`, `OnWarning` et `OnDanger`; le thème `Ao()` les choisit pour conserver un contraste lisible.
 
 ### Tailles
 
@@ -322,6 +323,8 @@ Champs :
 | `Disabled` | Rend l'éditeur en lecture seule et désactive la hitbox. |
 | `Password` | Masque les caractères saisis. |
 
+`Changed()` et `Submitted()` indiquent les événements consommés pendant le dernier `Layout`; ils sont remis à zéro à la frame suivante. `Input` soumet avec Entrée. `Password` configure aussi le clavier virtuel avec `key.HintPassword`.
+
 Lire la valeur :
 
 ```go
@@ -345,9 +348,11 @@ bio := components.TextArea{
 Champs supplémentaires :
 
 - `Lines` : nombre de lignes visibles ; 4 par défaut si `0` ;
+- `SubmitOnEnter` : si `true`, Entrée émet un événement de soumission au lieu d'insérer une nouvelle ligne ;
 - `Editor`, `Placeholder`, `Width`, `FillWidth`, `Size` et `Disabled` ont le même rôle que pour `Input`.
 
 Lire le texte avec `state.bio.Editor.Text()`.
+`Changed()` et `Submitted()` suivent le même contrat que pour `Input`.
 
 ### `CodeEditor`
 

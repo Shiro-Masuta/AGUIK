@@ -1,6 +1,7 @@
 package components
 
 import (
+	"gioui.org/io/key"
 	"gioui.org/layout"
 	"gioui.org/unit"
 	"gioui.org/widget"
@@ -19,21 +20,41 @@ type Input struct {
 	Size        ButtonSize
 	Disabled    bool
 	Password    bool // masque la saisie (•••) si true
+	changed     bool
+	submitted   bool
 }
 
+// Changed reports whether the text changed during the most recent Layout.
+func (in *Input) Changed() bool { return in.changed }
+
+// Submitted reports whether Enter was pressed during the most recent Layout.
+func (in *Input) Submitted() bool { return in.submitted }
+
 func (in *Input) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
+	in.changed = false
+	in.submitted = false
 	in.Editor.SingleLine = true
 	in.Editor.ReadOnly = in.Disabled
+	in.Editor.Submit = true
 	if in.Password {
 		in.Editor.Mask = '•' // gioui.org/widget.Editor expose Mask rune pour ça
+		in.Editor.InputHint = key.HintPassword
 	} else {
 		in.Editor.Mask = 0
+		in.Editor.InputHint = key.HintText
 	}
 
 	if !in.Disabled {
 		for {
-			if _, ok := in.Editor.Update(gtx); !ok {
+			event, ok := in.Editor.Update(gtx)
+			if !ok {
 				break
+			}
+			switch event.(type) {
+			case widget.ChangeEvent:
+				in.changed = true
+			case widget.SubmitEvent:
+				in.submitted = true
 			}
 		}
 	}
@@ -53,7 +74,7 @@ func (in *Input) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 	if in.FillWidth {
 		fieldW = gtx.Constraints.Max.X
 	}
-	lineH := gtx.Dp(unit.Dp(th.Typography.FontSize * 1.3))
+	lineH := gtx.Sp(unit.Sp(th.Typography.FontSize * 1.3))
 
 	ed := material.Editor(&material.Theme{Shaper: th.Shaper}, &in.Editor, in.Placeholder)
 	ed.Color = fg
