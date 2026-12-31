@@ -57,7 +57,7 @@ func (p *ProgressBar) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensi
 		fillColor = th.Colors.Primary
 	}
 
-	frame := NeoFrame(gtx, th, innerW, innerH, th.Colors.Surface, false, false)
+	frame := Frame(gtx, th, innerW, innerH, th.Colors.Surface, FrameState{})
 
 	fillW := int(float32(frame.BgRect.Dx()) * v)
 	if fillW > 0 {

@@ -207,7 +207,7 @@ func TestSidebarClickChangesActive(t *testing.T) {
 	h.Frame(draw)
 
 	// Origine du contenu : marge du cadre + bordure + padding de la sidebar.
-	origin := hoverLiftDp + int(th.Shape.BorderWidth) + int(th.Spacing.SM)
+	origin := int(th.Shape.HoverLift) + int(th.Shape.BorderWidth) + int(th.Spacing.SM)
 	gap := int(th.Spacing.SM)
 	second := image.Pt(origin+btn.X/2, origin+btn.Y+gap+btn.Y/2)
 

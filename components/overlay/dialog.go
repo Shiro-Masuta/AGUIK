@@ -60,7 +60,7 @@ func (d *Dialog) layoutCard(gtx layout.Context, th *theme.Theme, cardW int) layo
 	pad := gtx.Dp(unit.Dp(th.Spacing.LG))
 	gap := gtx.Dp(unit.Dp(th.Spacing.SM))
 	borderW := gtx.Dp(unit.Dp(th.Shape.BorderWidth))
-	frameMargins := max(0, components.NeoFrameOverhead(gtx, th).X-2*borderW)
+	frameMargins := max(0, components.FrameOverhead(gtx, th).X-2*borderW)
 	cardW = min(cardW, max(0, gtx.Constraints.Max.X-frameMargins))
 	contentW := cardW - 2*borderW - 2*pad
 	if contentW < 0 {
@@ -128,7 +128,7 @@ func (d *Dialog) layoutCard(gtx layout.Context, th *theme.Theme, cardW int) layo
 	}
 	innerW := cardW - 2*borderW
 
-	frame := components.NeoFrame(gtx, th, innerW, innerH, th.Colors.Surface, false, false)
+	frame := components.Frame(gtx, th, innerW, innerH, th.Colors.Surface, components.FrameState{})
 
 	blockArea := clip.Rect(image.Rectangle{Max: frame.CanvasDim}).Push(gtx.Ops)
 	d.cardBlockBtn.Layout(gtx, func(gtx layout.Context) layout.Dimensions {

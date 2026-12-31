@@ -72,7 +72,7 @@ func (r *RadioGroup) layoutOption(gtx layout.Context, th *theme.Theme, label str
 		bg = th.Colors.Muted
 	}
 
-	frame := NeoFrame(gtx, th, boxPx, boxPx, bg, hovered, pressed)
+	frame := Frame(gtx, th, boxPx, boxPx, bg, FrameState{Hovered: hovered, Pressed: pressed})
 
 	if selected {
 		drawRadioDot(gtx, frame.BgRect, checkedFg)

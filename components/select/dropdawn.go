@@ -65,7 +65,7 @@ func (s *Select) measureDropdownRows(gtx layout.Context, th *theme.Theme, rowW, 
 
 func (s *Select) drawDropdownPanel(gtx layout.Context, th *theme.Theme, rows []selectRow, listW, listH, pad int, triggerSize image.Point, openAbove bool) {
 	panelMacro := op.Record(gtx.Ops)
-	frame := components.NeoFrame(gtx, th, listW-2*gtx.Dp(unit.Dp(th.Shape.BorderWidth)), listH, th.Colors.Surface, false, false)
+	frame := components.Frame(gtx, th, listW-2*gtx.Dp(unit.Dp(th.Shape.BorderWidth)), listH, th.Colors.Surface, components.FrameState{})
 
 	y := frame.BgRect.Min.Y + pad
 	for i, r := range rows {

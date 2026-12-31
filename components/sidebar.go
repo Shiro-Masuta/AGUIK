@@ -76,7 +76,7 @@ func (s *Sidebar) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions 
 		innerH = contentDims.Size.Y
 	}
 
-	frame := NeoFrame(gtx, th, innerW, innerH, th.Colors.Surface, false, false)
+	frame := Frame(gtx, th, innerW, innerH, th.Colors.Surface, FrameState{})
 
 	off := frame.BgRect.Min.Add(image.Pt(pad, pad))
 	stack := op.Offset(off).Push(gtx.Ops)

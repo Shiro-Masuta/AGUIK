@@ -59,7 +59,7 @@ func (b *Badge) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 
 	// hovered/pressed toujours false : un Badge ne réagit jamais au
 	// pointeur, il garde son cadre "au repos" en permanence.
-	frame := NeoFrame(gtx, th, innerW, innerH, bg, false, false)
+	frame := Frame(gtx, th, innerW, innerH, bg, FrameState{})
 
 	labelOff := frame.BgRect.Min.Add(image.Pt(padX, padY))
 	labelStack := op.Offset(labelOff).Push(gtx.Ops)

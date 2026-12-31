@@ -33,6 +33,8 @@ func Ao() Theme {
 		Shape: Shape{
 			Radius:      5,
 			BorderWidth: 3,
+			HoverLift:   2,
+			HoverGrow:   2,
 			Shadow: Shadow{
 				Color:   color.NRGBA{R: 241, G: 243, B: 245, A: 255},
 				OffsetX: 4,

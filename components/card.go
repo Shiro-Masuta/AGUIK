@@ -53,7 +53,7 @@ func Card(th *theme.Theme, content layout.Widget, opts ...CardOption) layout.Wid
 
 	return func(gtx layout.Context) layout.Dimensions {
 		pad := gtx.Dp(unit.Dp(cs.padding))
-		overhead := NeoFrameOverhead(gtx, th)
+		overhead := FrameOverhead(gtx, th)
 
 		macro := op.Record(gtx.Ops)
 		cgtx := gtx
@@ -76,7 +76,7 @@ func Card(th *theme.Theme, content layout.Widget, opts ...CardOption) layout.Wid
 		if cs.fillHeight && gtx.Constraints.Max.Y > overhead.Y {
 			innerH = gtx.Constraints.Max.Y - overhead.Y
 		}
-		frame := NeoFrame(gtx, th, innerW, innerH, cs.background, false, false)
+		frame := Frame(gtx, th, innerW, innerH, cs.background, FrameState{})
 
 		off := frame.BgRect.Min.Add(image.Pt(pad, pad))
 		stack := op.Offset(off).Push(gtx.Ops)

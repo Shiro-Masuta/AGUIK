@@ -56,7 +56,7 @@ func (c *Checkbox) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions
 	hovered := c.Bool.Hovered() && !c.Disabled
 	pressed := c.Bool.Pressed() && !c.Disabled
 
-	boxHeight := boxPx + NeoFrameOverhead(gtx, th).Y
+	boxHeight := boxPx + FrameOverhead(gtx, th).Y
 	var label layout.Widget
 	var labelDims layout.Dimensions
 	pad := 0
@@ -77,7 +77,7 @@ func (c *Checkbox) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions
 	totalHeight := max(touchPx, boxHeight, labelDims.Size.Y)
 	boxOffsetY := (totalHeight - boxHeight) / 2
 	boxStack := op.Offset(image.Pt(0, boxOffsetY)).Push(gtx.Ops)
-	frame := NeoFrame(gtx, th, boxPx, boxPx, bg, hovered, pressed)
+	frame := Frame(gtx, th, boxPx, boxPx, bg, FrameState{Hovered: hovered, Pressed: pressed})
 
 	if c.Bool.Value {
 		drawCheckmark(gtx, frame.BgRect, fg, gtx.Dp(unit.Dp(2)))

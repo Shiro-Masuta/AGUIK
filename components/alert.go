@@ -125,7 +125,7 @@ func (a *Alert) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 		innerH = closePx + 2*pad
 	}
 
-	frame := NeoFrame(gtx, th, innerW, innerH, cardBg, false, false)
+	frame := Frame(gtx, th, innerW, innerH, cardBg, FrameState{})
 
 	accentRect := image.Rectangle{
 		Min: frame.BgRect.Min,

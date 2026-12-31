@@ -41,7 +41,19 @@ type Shape struct {
 	Radius      float32
 	BorderWidth float32
 	Shadow      Shadow
+
+	HoverLift float32     // dp
+	HoverGrow float32     // dp
+	Press     PressEffect // retour visuel à l'appui
 }
+
+// PressEffect choisit le retour visuel à l'appui.
+type PressEffect int
+
+const (
+	PressShift PressEffect = iota // le contrôle s'enfonce dans son ombre
+	PressTint                     // un voile recouvre le fond
+)
 
 type Shadow struct {
 	Color   color.NRGBA

@@ -10,7 +10,7 @@ import (
 	"github.com/Shiro-Masuta/AGUIK/internal/uitest"
 )
 
-func TestNeoFrameCanvasMatchesSharedOverhead(t *testing.T) {
+func TestFrameCanvasMatchesSharedOverhead(t *testing.T) {
 	states := []struct {
 		name             string
 		hovered, pressed bool
@@ -28,8 +28,8 @@ func TestNeoFrameCanvasMatchesSharedOverhead(t *testing.T) {
 		for _, st := range states {
 			t.Run(fmt.Sprintf("x%v/%s", scale, st.name), func(t *testing.T) {
 				h.Frame(func(gtx layout.Context) layout.Dimensions {
-					f := NeoFrame(gtx, th, 100, 40, th.Colors.Surface, st.hovered, st.pressed)
-					want := image.Pt(100, 40).Add(NeoFrameOverhead(gtx, th))
+					f := Frame(gtx, th, 100, 40, th.Colors.Surface, FrameState{Hovered: st.hovered, Pressed: st.pressed})
+					want := image.Pt(100, 40).Add(FrameOverhead(gtx, th))
 					if f.CanvasDim != want {
 						t.Errorf("CanvasDim = %v, want %v", f.CanvasDim, want)
 					}

@@ -64,7 +64,7 @@ func LayoutTooltipBubble(gtx layout.Context, th *theme.Theme, text string, place
 	innerH := textDims.Size.Y + 2*pad
 
 	bubbleMacro := op.Record(gtx.Ops)
-	frame := NeoFrame(gtx, th, innerW, innerH, th.Colors.SurfaceAlt, false, false)
+	frame := Frame(gtx, th, innerW, innerH, th.Colors.SurfaceAlt, FrameState{})
 	off := frame.BgRect.Min.Add(image.Pt(pad, pad))
 	textStack := op.Offset(off).Push(gtx.Ops)
 	content(gtx)

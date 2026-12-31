@@ -12,7 +12,7 @@ import (
 	"github.com/Shiro-Masuta/AGUIK/theme"
 )
 
-// layoutButtonFrame mesure content, dessine le NeoFrame autour, rejoue le
+// layoutButtonFrame mesure content, dessine le Frame autour, rejoue le
 // contenu dedans, et enregistre la hitbox si le bouton est actif. Partagé
 // par Button et IconButton — un seul endroit qui sait "fabriquer un
 // bouton", peu importe ce qu'il affiche dedans (texte, icône, les deux).
@@ -28,7 +28,7 @@ func layoutButtonFrame(gtx layout.Context, th *theme.Theme, content layout.Widge
 	innerW := contentDims.Size.X + 2*pad
 	innerH := contentDims.Size.Y + 2*pad
 
-	frame := NeoFrame(gtx, th, innerW, innerH, bg, hovered, pressed)
+	frame := Frame(gtx, th, innerW, innerH, bg, FrameState{Hovered: hovered, Pressed: pressed})
 
 	off := frame.BgRect.Min.Add(image.Pt(pad, pad))
 	stack := op.Offset(off).Push(gtx.Ops)

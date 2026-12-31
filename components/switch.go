@@ -63,7 +63,7 @@ func (s *Switch) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 		innerH = 0
 	}
 
-	frame := NeoFrame(gtx, th, innerW, innerH, bg, hovered, pressed)
+	frame := Frame(gtx, th, innerW, innerH, bg, FrameState{Hovered: hovered, Pressed: pressed})
 
 	knobPad := gtx.Dp(unit.Dp(2))
 	knobSize := frame.BgRect.Dy() - 2*knobPad
