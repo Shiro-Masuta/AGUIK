@@ -67,4 +67,3 @@
 
 - [x] Ajouter une CI : `go vet`, `go test`, `gofmt -l` et build du showcase
 - [x] Ajouter une licence MIT
-- [ ] Taguer `v0.1.0` (avant les thèmes) et `v0.2.0`
