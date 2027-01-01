@@ -77,7 +77,10 @@ func (c *Checkbox) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions
 	totalHeight := max(touchPx, boxHeight, labelDims.Size.Y)
 	boxOffsetY := (totalHeight - boxHeight) / 2
 	boxStack := op.Offset(image.Pt(0, boxOffsetY)).Push(gtx.Ops)
-	frame := Frame(gtx, th, boxPx, boxPx, bg, FrameState{Hovered: hovered, Pressed: pressed})
+	// Rayon plafonné : une case trop arrondie ressemble à un bouton radio.
+	boxTheme := *th
+	boxTheme.Shape.Radius = min(th.Shape.Radius, 5)
+	frame := Frame(gtx, &boxTheme, boxPx, boxPx, bg, FrameState{Hovered: hovered, Pressed: pressed})
 
 	if c.Bool.Value {
 		drawCheckmark(gtx, frame.BgRect, fg, gtx.Dp(unit.Dp(2)))

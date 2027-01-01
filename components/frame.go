@@ -64,7 +64,7 @@ func Frame(gtx layout.Context, th *theme.Theme, innerW, innerH int, bg color.NRG
 			Min: image.Pt(padLeft+shadowOffX, padTop+shadowOffY),
 			Max: image.Pt(padLeft+shadowOffX+outerW, padTop+shadowOffY+outerH),
 		}
-		shadowClip := clip.RRect{Rect: shadowRect, SE: radius, SW: radius, NE: radius, NW: radius}
+		shadowClip := roundRect(shadowRect, radius)
 		paint.FillShape(gtx.Ops, th.Shape.Shadow.Color, shadowClip.Op(gtx.Ops))
 	}
 
@@ -78,7 +78,7 @@ func Frame(gtx layout.Context, th *theme.Theme, innerW, innerH int, bg color.NRG
 	}
 	// Sans bordure, seul le fond est peint : il peut être transparent.
 	if borderW > 0 {
-		borderClip := clip.RRect{Rect: borderRect, SE: radius, SW: radius, NE: radius, NW: radius}
+		borderClip := roundRect(borderRect, radius)
 		paint.FillShape(gtx.Ops, th.Colors.Border, borderClip.Op(gtx.Ops))
 	}
 
@@ -86,7 +86,7 @@ func Frame(gtx layout.Context, th *theme.Theme, innerW, innerH int, bg color.NRG
 	if innerRadius < 0 {
 		innerRadius = 0
 	}
-	bgClip := clip.RRect{Rect: bgRect, SE: innerRadius, SW: innerRadius, NE: innerRadius, NW: innerRadius}
+	bgClip := roundRect(bgRect, innerRadius)
 	paint.FillShape(gtx.Ops, bg, bgClip.Op(gtx.Ops))
 
 	if tint && st.Pressed {
@@ -96,7 +96,7 @@ func Frame(gtx layout.Context, th *theme.Theme, innerW, innerH int, bg color.NRG
 	}
 	if tint && st.Focused {
 		w := dp(2)
-		ring := clip.RRect{Rect: bgRect.Inset(w / 2), SE: innerRadius, SW: innerRadius, NE: innerRadius, NW: innerRadius}
+		ring := roundRect(bgRect.Inset(w/2), innerRadius)
 		stroke := clip.Stroke{Path: ring.Path(gtx.Ops), Width: float32(w)}
 		paint.FillShape(gtx.Ops, th.Colors.Primary, stroke.Op())
 	}
@@ -111,6 +111,13 @@ func Frame(gtx layout.Context, th *theme.Theme, innerW, innerH int, bg color.NRG
 		RestRect:  restRect,
 		CanvasDim: image.Pt(canvasW, canvasH),
 	}
+}
+
+// roundRect limite le rayon à la moitié du plus petit côté : au-delà, Gio
+// dessine des courbes qui se croisent et déforment la forme.
+func roundRect(r image.Rectangle, radius int) clip.RRect {
+	radius = max(0, min(radius, min(r.Dx(), r.Dy())/2))
+	return clip.RRect{Rect: r, SE: radius, SW: radius, NE: radius, NW: radius}
 }
 
 // FrameOverhead retourne les marges ajoutées autour du contenu, en pixels.

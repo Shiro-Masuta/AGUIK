@@ -4,7 +4,6 @@ import (
 	"image"
 
 	"gioui.org/layout"
-	"gioui.org/op/clip"
 	"gioui.org/op/paint"
 	"gioui.org/unit"
 
@@ -66,8 +65,11 @@ func (p *ProgressBar) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensi
 			Max: image.Pt(frame.BgRect.Min.X+fillW, frame.BgRect.Max.Y),
 		}
 		radius := gtx.Dp(unit.Dp(th.Shape.Radius))
-		fillClip := clip.RRect{Rect: fillRect, SE: radius, SW: radius, NE: radius, NW: radius}
+		// Le remplissage est découpé selon la piste pour en suivre la forme.
+		track := roundRect(frame.BgRect, radius-borderW).Push(gtx.Ops)
+		fillClip := roundRect(fillRect, radius-borderW)
 		paint.FillShape(gtx.Ops, fillColor, fillClip.Op(gtx.Ops))
+		track.Pop()
 	}
 
 	return layout.Dimensions{Size: frame.CanvasDim}

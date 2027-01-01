@@ -26,7 +26,7 @@ func main() {
 }
 
 func run(w *app.Window) error {
-	th := theme.Ao()
+	th := theme.Kawaii()
 	th.Shaper = text.NewShaper(text.WithCollection(gofont.Collection()))
 
 	st := newState()

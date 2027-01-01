@@ -4,7 +4,6 @@ import (
 	"image"
 
 	"gioui.org/layout"
-	"gioui.org/op/clip"
 	"gioui.org/op/paint"
 	"gioui.org/unit"
 	"gioui.org/widget"
@@ -92,7 +91,7 @@ func (s *Switch) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 		Min: image.Pt(knobX, knobY),
 		Max: image.Pt(knobX+knobSize, knobY+knobSize),
 	}
-	outerKnob := clip.RRect{Rect: knobRect, SE: knobRadius, SW: knobRadius, NE: knobRadius, NW: knobRadius}
+	outerKnob := roundRect(knobRect, knobRadius)
 	paint.FillShape(gtx.Ops, th.Colors.Border, outerKnob.Op(gtx.Ops))
 
 	innerRadius := knobRadius - knobBorderW
@@ -103,7 +102,7 @@ func (s *Switch) Layout(gtx layout.Context, th *theme.Theme) layout.Dimensions {
 		Min: knobRect.Min.Add(image.Pt(knobBorderW, knobBorderW)),
 		Max: knobRect.Max.Sub(image.Pt(knobBorderW, knobBorderW)),
 	}
-	innerKnob := clip.RRect{Rect: innerKnobRect, SE: innerRadius, SW: innerRadius, NE: innerRadius, NW: innerRadius}
+	innerKnob := roundRect(innerKnobRect, innerRadius)
 	paint.FillShape(gtx.Ops, knobColor, innerKnob.Op(gtx.Ops))
 
 	if !s.Disabled {

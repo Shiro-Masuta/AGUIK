@@ -2,11 +2,11 @@ package theme
 
 import "image/color"
 
-// Ao retourne une nouvelle instance du thème sombre inspiré des bleus profonds.
+// NeoRounded retourne un thème néobrutaliste sombre à coins arrondis.
 // Chaque appel construit une copie fraîche — aucun état partagé entre les
 // consommateurs, donc aucun risque qu'un composant modifie la palette globale
 // par accident.
-func Ao() Theme {
+func NeoRounded() Theme {
 	return Theme{
 		Colors: Colors{
 			Background: color.NRGBA{R: 13, G: 17, B: 28, A: 255},

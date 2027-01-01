@@ -31,7 +31,7 @@ type Harness struct {
 
 // New retourne un Harness avec le thème Ao, une police embarquée et 1 px par dp.
 func New(max image.Point) *Harness {
-	th := theme.Ao()
+	th := theme.NeoRounded()
 	th.Shaper = text.NewShaper(text.NoSystemFonts(), text.WithCollection(gofont.Collection()))
 	return &Harness{Theme: th, Max: max, PxPerDp: 1}
 }

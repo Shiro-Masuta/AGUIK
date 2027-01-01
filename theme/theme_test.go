@@ -16,8 +16,8 @@ func relativeLuminance(red, green, blue uint8) float64 {
 	return 0.2126*linearize(red) + 0.7152*linearize(green) + 0.0722*linearize(blue)
 }
 
-func TestAoSemanticForegroundContrast(t *testing.T) {
-	th := Ao()
+func TestNeoRoundedSemanticForegroundContrast(t *testing.T) {
+	th := NeoRounded()
 	pairs := []struct {
 		name string
 		fg   [3]uint8
