@@ -48,7 +48,7 @@ components.ButtonError
 ```
 
 La variante contrôle généralement la couleur principale. `ButtonError` utilise `theme.Colors.Danger`.
-Les couleurs de texte associées sont `OnPrimary`, `OnSecondary`, `OnSuccess`, `OnWarning` et `OnDanger`; le thème `Ao()` les choisit pour conserver un contraste lisible.
+Les couleurs de texte associées sont `OnPrimary`, `OnSecondary`, `OnSuccess`, `OnWarning` et `OnDanger`; les thèmes fournis les choisissent pour conserver un contraste lisible.
 
 ### Tailles
 
