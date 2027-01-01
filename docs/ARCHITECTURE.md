@@ -1,6 +1,6 @@
 # AGUIK
 
-AGUIK est une bibliothèque de composants d'interface graphique en Go construite sur [Gio](https://gioui.org/). Elle fournit un style visuel néobrutaliste, des composants composables, des helpers de layout et une petite couche commune pour les interactions.
+AGUIK est une bibliothèque de composants d'interface graphique en Go construite sur [Gio](https://gioui.org/). Elle fournit des styles interchangeables par thème, des composants composables, des helpers de layout et une petite couche commune pour les interactions.
 
 Cette documentation décrit le code présent dans le dépôt et son fonctionnement réel.
 
@@ -18,7 +18,7 @@ AGUIK/
 │   └── overlay/    Dialogues, overlays et toasts
 ├── glayout/      Helpers de composition de layouts Gio
 ├── interaction/  Hitboxes, focus et invalidation de frame
-├── theme/        Tokens visuels et thème Ao
+├── theme/        Tokens visuels et thèmes
 └── cmd/
     ├── showcase/ Exemple fonctionnel de tous les composants
 ```
@@ -118,7 +118,7 @@ Le `layout.Context` contient notamment :
 - la source d'événements ;
 - les opérations de dessin et d'invalidation.
 
-Les dimensions retournées incluent la taille visuelle calculée par `NeoFrame`, donc la bordure, l'espace réservé au lift et l'ombre. Pour cette raison, il ne faut pas supposer que la taille retournée est exactement la taille du texte ou de l'icône.
+Les dimensions retournées incluent la taille visuelle calculée par `Frame`, donc la bordure, l'espace réservé au lift et l'ombre. Pour cette raison, il ne faut pas supposer que la taille retournée est exactement la taille du texte ou de l'icône.
 
 ### Mesure puis dessin
 
@@ -159,36 +159,50 @@ type Theme struct {
 
 ### Formes et espacement
 
-`Shape` définit le rayon, la largeur de bordure et l'ombre. `Spacing` expose les tokens `XS`, `SM`, `MD`, `LG` et `XL`, en dp.
+`Shape` définit l'apparence des cadres :
 
-Le thème fourni par `theme.Ao()` est sombre, avec des tons bleus profonds et des accents cyan, verts, jaunes et rouges. Chaque appel à `Ao()` retourne une nouvelle valeur indépendante.
+- `Radius`, `BorderWidth` : arrondi et bordure, en dp ;
+- `Shadow` : couleur et décalage de l'ombre ;
+- `HoverLift`, `HoverGrow` : amplitude de l'effet de survol ;
+- `Press` : `PressShift` ou `PressTint`.
+
+`Spacing` expose les tokens `XS`, `SM`, `MD`, `LG` et `XL`, en dp.
+
+### Thèmes fournis
+
+`NeoRounded()`, `NeoSharp()`, `SoftDark()`, `SoftLight()`, `Terminal()`, `Kawaii()` et `Chaos()`. Chaque appel retourne une nouvelle valeur indépendante. Un fichier par thème dans `theme/`.
 
 ### Typographie
 
 `Typography.FontSize` est la taille de base en sp. `Typography.Font` permet de fixer la police et son poids. Le showcase installe un shaper Gio avec la collection Go fonts :
 
 ```go
-th := theme.Ao()
+th := theme.NeoRounded()
 th.Shaper = text.NewShaper(text.WithCollection(gofont.Collection()))
 ```
 
 Un `Shaper` est nécessaire pour `Text` et les composants qui affichent du texte. Les icônes Gio n'en ont pas besoin.
 
-## 6. Le cadre néobrutaliste
+## 6. Le cadre commun
 
-`components.NeoFrame` est le socle visuel commun de `Card`, `Button`, `IconButton`, des champs et des contrôles de sélection.
+`components.Frame` est le socle visuel de `Card`, `Button`, `IconButton`, des champs et des contrôles de sélection. Son apparence vient entièrement du thème.
 
-Il dessine, dans cet ordre logique :
+```go
+func Frame(gtx layout.Context, th *theme.Theme, innerW, innerH int,
+    bg color.NRGBA, st FrameState) FrameResult
+```
 
-1. l'ombre décalée ;
-2. la bordure ;
-3. le fond intérieur.
+`FrameState` indique `Hovered`, `Pressed` et `Focused`. `FrameResult` renvoie `BgRect`, `RestRect` et `CanvasDim`, et `FrameOverhead` les marges ajoutées autour du contenu.
 
-Le cadre réserve toujours une marge autour de son rectangle pour les effets de repos, de survol et d'appui. Les états visuels sont :
+Le cadre dessine l'ombre, la bordure (si `BorderWidth` est supérieur à 0), puis le fond. Le rayon est limité à la moitié du plus petit côté pour ne pas déformer les petits composants.
 
-- repos : ombre normale ;
-- survol : le contenu monte légèrement et l'ombre se décale ;
-- appui : le contenu revient vers l'ombre et l'ombre est masquée.
+| État   | `PressShift`                          | `PressTint`                  |
+| ------ | ------------------------------------- | ---------------------------- |
+| Survol | le contenu monte, l'ombre s'agrandit  | identique                    |
+| Appui  | le contenu s'enfonce, ombre masquée   | voile sur le fond            |
+| Focus  | comme l'appui                         | contour de couleur `Primary` |
+
+Le déplacement au survol dépend de `HoverLift` et `HoverGrow` : à 0, il n'y en a pas.
 
 La hitbox n'est pas posée sur toute la toile du cadre. `interaction.ClickArea` la limite au `RestRect`, afin que la marge de l'ombre ne devienne pas une zone de clic inattendue.
 
@@ -509,7 +523,7 @@ Le même composant ne doit être layouté qu'une seule fois par frame, en partic
 - Les indices `Selected` et `Active` sont corrigés automatiquement lorsqu'ils sont invalides.
 - `ProgressBar.Value` est clampée, mais les champs d'entrée et les listes d'options restent à la responsabilité de l'appelant.
 - `Select` estime l'espace vertical à partir des contraintes Gio du parent : dans une colonne complexe, le parent doit donc lui fournir des contraintes cohérentes.
-- Il n'y a pas encore d'abstraction de données, de navigation, de validation de formulaire ou de gestionnaire de thème multiple : ces responsabilités restent dans l'application qui utilise AGUIK.
+- Il n'y a pas encore d'abstraction de données, de navigation, de validation de formulaire ou de changement de thème à l'exécution : ces responsabilités restent dans l'application qui utilise AGUIK.
 
 ## 14. Ajouter un composant
 
@@ -519,9 +533,9 @@ Pour créer un nouveau composant :
 2. pour un composant interactif, conserver les widgets Gio dans sa structure ;
 3. exposer une méthode `Layout(gtx, th)` si le composant porte de l'état ;
 4. mesurer le contenu avant de calculer le cadre si la taille dépend du texte ;
-5. réutiliser `NeoFrame`, `Text`, `Icon`, `glayout` et `interaction.ClickArea` au lieu de dupliquer leur logique ;
+5. réutiliser `Frame`, `Text`, `Icon`, `glayout` et `interaction.ClickArea` au lieu de dupliquer leur logique ;
 6. appeler `interaction.Invalidate` après les transitions d'état ;
 7. retourner les dimensions complètes, y compris l'espace du cadre et de l'ombre ;
 8. ajouter l'usage au showcase pour vérifier les contraintes, le survol, l'appui et les overlays.
 
-Cette organisation garde le rendu visuel centralisé dans le thème et `NeoFrame`, tout en laissant à chaque composant la responsabilité de son état propre.
+Cette organisation garde le rendu visuel centralisé dans le thème et `Frame`, tout en laissant à chaque composant la responsabilité de son état propre.
