@@ -1,6 +1,6 @@
-**Une bibliothèque de composants UI néobrutalistes en Go, construite sur [Gio](https://gioui.org/).**
+**AGUIK (A Go UI Kit) : une bibliothèque de composants UI en Go, construite sur [Gio](https://gioui.org/), dont le style se choisit par thème.**
 
-AGUIK est une bibliothèque de composants d'interface graphique conçue pour créer des applications desktop en Go avec un style néobrutaliste, des composants réutilisables et une API de composition inspirée des primitives de layout de Gio.
+AGUIK sert à créer des applications en Go avec des composants réutilisables et une API de composition inspirée des primitives de layout de Gio. Elle vise le desktop et le mobile ; le support Android et iOS reste à valider.
 
 Elle fournit un ensemble de composants visuels et interactifs, un système de thème centralisé et des helpers de layout pour simplifier la création d'interfaces modernes, cohérentes et expressives.
 
@@ -12,7 +12,7 @@ Elle fournit un ensemble de composants visuels et interactifs, un système de th
 
 AGUIK s'appuie sur les capacités de rendu et de gestion des événements de Gio pour proposer une couche de composants réutilisables.
 
-- **Style néobrutaliste** — bordures marquées, ombres décalées et interactions visuelles dynamiques.
+- **Styles interchangeables** — néobrutaliste, doux, terminal ou pastel, avec les mêmes composants.
 - **Composants composables** — boutons, champs de saisie, cartes, contrôles, overlays et bien plus.
 - **Thème centralisé** — couleurs, typographie, formes et espacements réunis dans une structure commune.
 - **Layouts simplifiés** — helpers pour organiser les composants horizontalement, verticalement, en grille ou en couches.
@@ -47,14 +47,25 @@ Le package `glayout` propose des helpers pour construire des interfaces sans ré
 
 ### Système de thème
 
-Le package `theme` centralise les tokens visuels :
+Le package `theme` centralise les tokens visuels : couleurs, rayon, bordure, ombre, effets de survol et d'appui, espacements et typographie.
 
-- Couleurs sémantiques et surfaces.
-- Formes, bordures et ombres.
-- Espacements en dp.
-- Typographie et configuration du shaper Gio.
+| Thème                  | Style                                        |
+| ---------------------- | -------------------------------------------- |
+| `theme.NeoRounded()`   | Néobrutalisme sombre à coins arrondis        |
+| `theme.NeoSharp()`     | Néobrutalisme clair à angles droits          |
+| `theme.SoftDark()`     | Sombre et doux, très arrondi                 |
+| `theme.SoftLight()`    | Clair et sobre, ombre légère                 |
+| `theme.Terminal()`     | Console noire et verte                       |
+| `theme.Kawaii()`       | Pastel rose, lavande et menthe               |
+| `theme.Chaos()`        | Volontairement excessif                      |
 
-Le thème intégré `theme.Ao()` propose une palette sombre avec des tons bleus profonds et des accents cyan, verts, jaunes et rouges.
+Chaque appel renvoie une copie indépendante, que tu peux ajuster :
+
+```go
+th := theme.SoftLight()
+th.Shape.Radius = 14
+th.Shape.Press = theme.PressShift // ou theme.PressTint
+```
 
 ## Prérequis
 
@@ -142,7 +153,7 @@ func NewAppState() *AppState {
 }
 
 func NewTheme() *theme.Theme {
-    th := theme.Ao()
+    th := theme.NeoRounded()
     th.Shaper = text.NewShaper(
         text.WithCollection(gofont.Collection()),
     )
@@ -184,14 +195,14 @@ AGUIK/
 │   └── table/        # Tableau triable et réorganisable
 ├── glayout/          # Helpers de composition Gio
 ├── interaction/      # Hitboxes, focus et invalidation
-├── theme/            # Tokens visuels et thème Ao
+├── theme/            # Tokens visuels et thèmes
 └── cmd/
     └── showcase/     # Application de démonstration
 ```
 
 ### `components`
 
-Contient les composants UI, leur rendu, leurs états et leurs interactions. Le cadre commun `NeoFrame` fournit notamment les bordures, les ombres et les variations visuelles au survol et à l'appui.
+Contient les composants UI, leur rendu, leurs états et leurs interactions. Le cadre commun `Frame` fournit notamment les bordures, les ombres et les variations visuelles au survol et à l'appui.
 
 ### `glayout`
 
@@ -207,7 +218,7 @@ Centralise plusieurs mécanismes d'interaction :
 
 ### `theme`
 
-Définit les couleurs, les formes, les espacements, la typographie et le thème `Ao()`.
+Définit les couleurs, les formes, les espacements, la typographie et les thèmes prêts à l'emploi.
 
 ### `cmd/showcase`
 
@@ -252,8 +263,10 @@ AGUIK se concentre sur la couche UI et la composition visuelle. Certaines respon
 - Gestion des données et logique métier.
 - Navigation entre les écrans.
 - Validation des formulaires.
-- Gestion de plusieurs thèmes.
+- Changement de thème à l'exécution.
 - Chargement et fourniture des icônes.
+
+Les zones tactiles de 48 dp ne sont pas garanties sur tous les contrôles, et les tooltips dépendent du survol.
 
 La couverture des composants n'est pas encore exhaustive ; consulte `docs/TODO.md` pour les tests et améliorations prévus.
 
@@ -263,7 +276,7 @@ La documentation technique détaillée couvre notamment :
 
 - Le cycle de vie des frames Gio.
 - Le contrat de rendu et les dimensions des composants.
-- Le système de thème et le cadre `NeoFrame`.
+- Le système de thème et le cadre `Frame`.
 - Les packages `glayout` et `interaction`.
 - Les API des composants.
 - La composition des overlays.
@@ -284,7 +297,7 @@ Pour proposer une amélioration :
 4. Vérifie le formatage (`gofmt -l .`), l'analyse (`go vet ./...`) et les tests (`go test ./... -count=1`).
 5. Ouvre une pull request en décrivant les changements apportés.
 
-Lors de l'ajout d'un composant, pense à réutiliser `NeoFrame`, les helpers de layout et les mécanismes d'interaction existants, puis à présenter son utilisation dans le showcase.
+Lors de l'ajout d'un composant, pense à réutiliser `Frame`, les helpers de layout et les mécanismes d'interaction existants, puis à présenter son utilisation dans le showcase.
 
 ## Licence
 
@@ -292,6 +305,6 @@ AGUIK est distribué sous licence [MIT](LICENSE). Elle autorise l'utilisation, l
 
 ---
 
-**AGUIK — Des interfaces Go expressives, composables et néobrutalistes.**
+**AGUIK — Des interfaces Go expressives, composables et thémables.**
 
 [GitHub — Shiro-Masuta/AGUIK](https://github.com/Shiro-Masuta/AGUIK)
